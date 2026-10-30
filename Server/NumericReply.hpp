@@ -1,0 +1,42 @@
+#ifndef NUMERICREPLY_HPP
+#define NUMERICREPLY_HPP
+
+#define RPL_WELCOME(nick) (":localhost 001 " + (nick) + " :Welcome to the ft_irc network!\r\n")
+#define RPL_JOIN(nick, user, channel) (":" + (nick) + "!" + (user) + "@localhost JOIN :" + (channel) + "\r\n")
+#define RPL_PART(nick, user, channel, reason) (":" + (nick) + "!" + (user) + "@localhost PART " + (channel) + ((reason).empty() ? "" : " :" + (reason)) + "\r\n")
+#define RPL_QUIT(nick, user, reason) (":" + (nick) + "!" + (user) + "@localhost QUIT :" + (reason) + "\r\n")
+#define RPL_NICK(oldNick, user, newNick) (":" + (oldNick) + "!" + (user) + "@localhost NICK :" + (newNick) + "\r\n")
+#define RPL_KICK(nick, user, channel, target, reason) (":" + (nick) + "!" + (user) + "@localhost KICK " + (channel) + " " + (target) + " :" + (reason) + "\r\n")
+#define RPL_INVITE_MSG(nick, user, target, channel) (":" + (nick) + "!" + (user) + "@localhost INVITE " + (target) + " :" + (channel) + "\r\n")
+#define RPL_TOPIC_MSG(nick, user, channel, topic) (":" + (nick) + "!" + (user) + "@localhost TOPIC " + (channel) + " :" + (topic) + "\r\n")
+#define RPL_MODE_MSG(nick, user, channel, modesAndParams) (":" + (nick) + "!" + (user) + "@localhost MODE " + (channel) + " " + (modesAndParams) + "\r\n")
+
+#define RPL_NOTOPIC(nick, channel) (":localhost 331 " + (nick) + " " + (channel) + " :No topic is set\r\n")
+#define RPL_TOPIC(nick, channel, topic) (":localhost 332 " + (nick) + " " + (channel) + " :" + (topic) + "\r\n")
+#define RPL_INVITING(nick, target, channel) (":localhost 341 " + (nick) + " " + (target) + " " + (channel) + "\r\n")
+#define RPL_NAMREPLY(nick, channel, names) (":localhost 353 " + (nick) + " = " + (channel) + " :" + (names) + "\r\n")
+#define RPL_ENDOFNAMES(nick, channel) (":localhost 366 " + (nick) + " " + (channel) + " :End of /NAMES list\r\n")
+
+#define ERR_NOSUCHNICK(nick, target) (":localhost 401 " + (nick) + " " + (target) + " :No such nick/channel\r\n")
+#define ERR_NOSUCHCHANNEL(nick, channel) (":localhost 403 " + (nick) + " " + (channel) + " :No such channel\r\n")
+#define ERR_CANNOTSENDTOCHAN(nick, channel) (":localhost 404 " + (nick) + " " + (channel) + " :Cannot send to channel\r\n")
+#define ERR_NORECIPIENT(nick, cmd) (":localhost 411 " + (nick) + " :No recipient given (" + (cmd) + ")\r\n")
+#define ERR_NOTEXTTOSEND(nick) (":localhost 412 " + (nick) + " :No text to send\r\n")
+#define ERR_UNKNOWNCOMMAND(nick, cmd) (":localhost 421 " + (nick) + " " + (cmd) + " :Unknown command\r\n")
+#define ERR_NONICKNAMEGIVEN(nick) (":localhost 431 " + (nick) + " :No nickname given\r\n")
+#define ERR_ERRONEUSNICKNAME(nick, badnick) (":localhost 432 " + (nick) + " " + (badnick) + " :Erroneous nickname\r\n")
+#define ERR_NICKNAMEINUSE(nick, badnick) (":localhost 433 " + (nick) + " " + (badnick) + " :Nickname is already in use\r\n")
+#define ERR_USERNOTINCHANNEL(nick, target, channel) (":localhost 441 " + (nick) + " " + (target) + " " + (channel) + " :They aren't on that channel\r\n")
+#define ERR_NOTONCHANNEL(nick, channel) (":localhost 442 " + (nick) + " " + (channel) + " :You're not on that channel\r\n")
+#define ERR_USERONCHANNEL(nick, target, channel) (":localhost 443 " + (nick) + " " + (target) + " " + (channel) + " :is already on channel\r\n")
+#define ERR_NOTREGISTERED(nick) (":localhost 451 " + (nick) + " :You have not registered\r\n")
+#define ERR_NEEDMOREPARAMS(nick, cmd) (":localhost 461 " + (nick) + " " + (cmd) + " :Not enough parameters\r\n")
+#define ERR_ALREADYREGISTRED(nick) (":localhost 462 " + (nick) + " :You may not reregister\r\n")
+#define ERR_PASSWDMISMATCH(nick) (":localhost 464 " + (nick) + " :Password incorrect\r\n")
+#define ERR_CHANNELISFULL(nick, channel) (":localhost 471 " + (nick) + " " + (channel) + " :Cannot join channel (+l)\r\n")
+#define ERR_UNKNOWNMODE(nick, modechar) (":localhost 472 " + (nick) + " " + (modechar) + " :is unknown mode char to me\r\n")
+#define ERR_INVITEONLYCHAN(nick, channel) (":localhost 473 " + (nick) + " " + (channel) + " :Cannot join channel (+i)\r\n")
+#define ERR_BADCHANNELKEY(nick, channel) (":localhost 475 " + (nick) + " " + (channel) + " :Cannot join channel (+k)\r\n")
+#define ERR_CHANOPRIVSNEEDED(nick, channel) (":localhost 482 " + (nick) + " " + (channel) + " :You're not channel operator\r\n")
+
+#endif
