@@ -45,10 +45,7 @@ void Server::operatorMode(Channel *channel, std::string& param, bool add)
 {
 	Client *target = findUser(param);
 	if (!target || !channel->isMember(target))
-	{
-		std::cout << "Eleman member değil" << std::endl;
 		return;
-	}
 	if (add == true)
 		channel->addOperator(target);
 	else

@@ -18,10 +18,8 @@ void Server::nick(Client *client, std::vector<std::string>& params)
 		sendReply(client->getFd(), ERR_ERRONEUSNICKNAME(currentNick, params[0]));
 		return;
 	}
-	// Aynı nick'i kendi tekrar gönderdiyse işlem yapma
 	if (client->getNickname() == params[0])
 		return;
-	// Tüm client'ları gezerek nick'in kullanımda olup olmadığını kontrol et
 	for (std::map<int, Client*>::iterator it = clients.begin(); it != clients.end(); ++it)
 	{
 		if (it->second != client && params[0] == it->second->getNickname())
@@ -33,7 +31,6 @@ void Server::nick(Client *client, std::vector<std::string>& params)
 	}
 	std::string oldNick = client->getNickname();
 	client->setNickname(params[0]);
-	// Kayıtlı bir kullanıcı nick değiştirdiyse kendisine ve bulunduğu kanallara bildir
 	if (client->getIsRegistered())
 	{
 		std::string nickMsg = RPL_NICK(oldNick, client->getUsername(), params[0]);

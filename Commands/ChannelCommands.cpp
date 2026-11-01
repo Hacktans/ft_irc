@@ -60,7 +60,6 @@ void Server::join(Client *client, std::vector<std::string>& params)
 			sendReply(client->getFd(), RPL_ENDOFNAMES(client->getNickname(), channelName));
 			std::cout << client->getNickname() << " : Joined the channel " << channelName << std::endl;
 		}
-		// DURUM B: Kanal yoksa yeni oluştur
 		else
 		{
 			Channel *newChannel = new Channel(channelName, pass);

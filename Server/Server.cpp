@@ -116,7 +116,6 @@ void Server::disconnectClient(int fd)
                     ch->second->broadcast(quitMsg, client);
             }
         }
-        // İstemciyi üye/operatör/davetli olduğu tüm kanallardan çıkar ve boş kalan kanalları sil
         std::map<std::string, Channel*>::iterator chIt = this->channels.begin();
         while (chIt != this->channels.end())
         {
@@ -155,20 +154,17 @@ void Server::processCommand(Client *client, const std::string &command)
 {
     if (!client || command.empty())
         return;
-    // Baştaki boşlukları temizle
     size_t idx = 0;
     while (idx < command.size() && (command[idx] == ' ' || command[idx] == '\t'))
         idx++;
     if (idx >= command.size())
         return;
-    // Komut adını çek
     size_t cmdStart = idx;
     while (idx < command.size() && command[idx] != ' ' && command[idx] != '\t')
         idx++;
     std::string cmd = command.substr(cmdStart, idx - cmdStart);
     for (size_t i = 0; i < cmd.size(); ++i)
         cmd[i] = static_cast<char>(std::toupper(static_cast<unsigned char>(cmd[i])));
-    // Parametreleri ayrıştır
     std::vector<std::string> params;
     while (idx < command.size())
     {
@@ -188,7 +184,6 @@ void Server::processCommand(Client *client, const std::string &command)
     }
     int clientFd = client->getFd();
     chooseCommand(cmd, client, params);
-    // Eğer QUIT komutu ile istemci silindiyse artık client pointer'ına dokunma
     if (this->clients.find(clientFd) == this->clients.end())
         return;
     if (!client->getIsRegistered()
@@ -227,7 +222,6 @@ void Server::handleClientData(int fd)
             clients[fd]->clearInputBuffer();
             clients[fd]->addToInputBuffer(currentBuffer);
             processCommand(clients[fd], command);
-            // Eğer komut (örn: QUIT) istemciyi sildiyse fonksiyondan çık
             if (this->clients.find(fd) == this->clients.end())
                 return;
         }

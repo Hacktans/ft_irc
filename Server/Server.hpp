@@ -22,17 +22,16 @@
 class Server
 {
 private:
-    int                               port;         // Sunucu portu
-    std::string                       password;     // Giriş şifresi
-    int                               serverFd;     // Ana dinleyici soket fd'si
-    bool                              shouldRun;    // Sunucu döngüsü kontrolü
-    static bool                       sigReceived;  // Sinyal kontrol bayrağı
+    int                               port;        
+    std::string                       password;     
+    int                               serverFd;   
+    bool                              shouldRun;    
+    static bool                       sigReceived; 
 
-    std::vector<struct pollfd>        pollFds;      // poll() için fd dizisi
-    std::map<int, Client*>            clients;      // fd -> Client eşleşmesi
-    std::map<std::string, Channel*>   channels;     // KanalAdı -> Channel eşleşmesi
+    std::vector<struct pollfd>        pollFds;      
+    std::map<int, Client*>            clients;     
+    std::map<std::string, Channel*>   channels;     
 
-    // İçsel (Private) Yardımcı Fonksiyonlar
     void initServer();
     void acceptNewClient();
     void handleClientWrite(int fd);
